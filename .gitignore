@@ -1,0 +1,11 @@
+eks/infra/.terraform
+eks/infra/terraform.tfstate.lock.info
+eks/infra/terraform.tfstate
+eks/infra/terraform.tfstate.backup
+
+oidc/.terraform
+oidc/terraform.tfstate.lock.info
+
+3tierapp/infra/.terraform
+3tierapp/infra/terraform.tfstate.lock.info
+3tierapp/infra/terraform.tfstate
