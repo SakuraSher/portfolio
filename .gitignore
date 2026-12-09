@@ -9,3 +9,4 @@ oidc/terraform.tfstate.lock.info
 3tierapp/infra/.terraform
 3tierapp/infra/terraform.tfstate.lock.info
 3tierapp/infra/terraform.tfstate
+3tierapp/infra/terraform.tfstate.backup

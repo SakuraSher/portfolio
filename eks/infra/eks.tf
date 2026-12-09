@@ -4,7 +4,9 @@ module "eks" {
 
   name               = "${var.vpcname}cluster"
   kubernetes_version = "1.33"
-
+  upgrade_policy ={
+    support_type = "STANDARD"
+  }
   addons = {
     coredns = {}
     # eks-pod-identity-agent = {

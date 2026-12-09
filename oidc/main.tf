@@ -21,7 +21,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 }
 
 
-resource "aws_iam_role" "github_oidc_trust_policy"{
+resource "aws_iam_role" "github_oidc"{
     name ="github-oidc-trust-policy"
     description = "Trust policy for GitHub OIDC provider"
     assume_role_policy = jsonencode({
@@ -49,6 +49,10 @@ resource "aws_iam_role" "github_oidc_trust_policy"{
 
 resource "aws_iam_role_policy_attachment" "github_oidc_policy" {
    
-    role = aws_iam_role.github_oidc_trust_policy.id
+    role = aws_iam_role.github_oidc.id
     policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+}
+
+output "github_oidc_role_arn" {
+    value = aws_iam_role.github_oidc.arn
 }

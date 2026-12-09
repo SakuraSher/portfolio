@@ -1,0 +1,42 @@
+name: BuildandPush3tier
+on:
+    workflow_dispatch:
+#   pull_request:
+#     types: [opened, ready_for_review, reopened, synchronize]
+#     paths:
+#         - '3tierapp/src/**'
+#   push:
+#     branches:
+#       - main
+
+jobs:
+    build-and-push:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                app:
+                    - frontend
+                      123456789012.dkr.ecr.us-east-1.amazonaws.com/frontend
+                    - backend
+                      123456789012.dkr.ecr.us-east-1.amazonaws.com/backend
+
+        steps:
+                - name: Checkout code
+                  uses: actions/checkout@v3
+
+                - name: Configure AWS credentials
+                  uses: aws-actions/configure-aws-credentials@v2
+                  with:
+                      aws-region: ap-south-1
+                      assume-role-arn: arn:aws:iam::123456789012:role/GitHubActionsRole
+
+                - name: Login to Amazon ECR
+                  id: login-ecr
+                  uses: aws-actions/amazon-ecr-login@v1
+
+                - name: Build and Push Docker image to ECR
+                  run: |
+                      docker build -t ${{ matrix.app.ecrpath }} ./3tierapp/src/${{ matrix.app.name }}
+                      docker tag ${{ matrix.app.ecrpath }}:${{ github.sha }} ${{ steps.login-ecr.outputs.registry }}/${{ matrix.app.ecrpath }}:${{ github.sha }}
+                      docker push ${{ steps.login-ecr.outputs.registry }}/${{ matrix.app.ecrpath }}:${{ github.sha }}
+    
