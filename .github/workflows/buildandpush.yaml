@@ -13,7 +13,7 @@ on:
 env:
   AWS_REGION: ap-south-1
   REGISTRY: 167251111434.dkr.ecr.ap-south-1.amazonaws.com
-  AWS_ROLE_ARN: arn:aws:iam::167251111434:role/terraform-8e8edc62c3e6f166d7927d6d7d
+  AWS_ROLE_ARN: arn:aws:iam::167251111434:role/github-oidc-role
 permissions:
   id-token: write
   contents: read
