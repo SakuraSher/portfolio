@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 env:
   AWS_REGION: ap-south-1
-  REGISTRY: 167251111434.dkr.ecr.ap-south-1.amazonaws.com/backend
+  REGISTRY: 167251111434.dkr.ecr.ap-south-1.amazonaws.com
 permissions:
   id-token: write
   contents: read
