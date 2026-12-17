@@ -52,3 +52,7 @@ resource "aws_iam_role_policy_attachment" "github_oidc" {
 output "github-arn"{
     value = aws_iam_role.github_oidc_role.arn
 }
+
+output "sub" {
+  value = local.github_oidc_subjects
+}
