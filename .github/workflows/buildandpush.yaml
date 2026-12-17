@@ -1,42 +1,40 @@
-name: BuildandPush3tier
+name: Build And Push
+
 on:
-    workflow_dispatch:
-#   pull_request:
-#     types: [opened, ready_for_review, reopened, synchronize]
-#     paths:
-#         - '3tierapp/src/**'
-#   push:
-#     branches:
-#       - main
+  # push:
+  #   branches:
+  #     - main
+  # pull_request:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - '**'
+  workflow_dispatch:
 
 jobs:
-    build-and-push:
-        runs-on: ubuntu-latest
-        strategy:
-            matrix:
-                app:
-                    - frontend
-                      123456789012.dkr.ecr.us-east-1.amazonaws.com/frontend
-                    - backend
-                      123456789012.dkr.ecr.us-east-1.amazonaws.com/backend
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        apps:
+          - name: frontend
+            path: 3tierapp/src/frontend/
+            ecr: 123456789012.dkr.ecr.us-east-1.amazonaws.com/frontend
+          - name: backend
+            path: 3tierapp/src/backend/
+            ecr: 123456789012.dkr.ecr.us-east-1.amazonaws.com/backend
 
-        steps:
-                - name: Checkout code
-                  uses: actions/checkout@v3
-
-                - name: Configure AWS credentials
-                  uses: aws-actions/configure-aws-credentials@v2
-                  with:
-                      aws-region: ap-south-1
-                      assume-role-arn: arn:aws:iam::123456789012:role/GitHubActionsRole
-
-                - name: Login to Amazon ECR
-                  id: login-ecr
-                  uses: aws-actions/amazon-ecr-login@v1
-
-                - name: Build and Push Docker image to ECR
-                  run: |
-                      docker build -t ${{ matrix.app.ecrpath }} ./3tierapp/src/${{ matrix.app.name }}
-                      docker tag ${{ matrix.app.ecrpath }}:${{ github.sha }} ${{ steps.login-ecr.outputs.registry }}/${{ matrix.app.ecrpath }}:${{ github.sha }}
-                      docker push ${{ steps.login-ecr.outputs.registry }}/${{ matrix.app.ecrpath }}:${{ github.sha }}
-    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Login ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: setup buildx
+        uses: docker/setup-buildx-action@v3
+        with:
+          version: latest
+      - name: build
+        run: |
+          cd ${{ matrix.apps.path }}
+          docker build -t ${{ matrix.apps.ecr }} .
+          docker push ${{ matrix.apps.ecr }}

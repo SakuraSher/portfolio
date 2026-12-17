@@ -3,7 +3,7 @@ module "eks" {
   version = "~> 21.0"
 
   name               = "${var.vpcname}cluster"
-  kubernetes_version = "1.33"
+  kubernetes_version = "1.35"
   upgrade_policy ={
     support_type = "STANDARD"
   }

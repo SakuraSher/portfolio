@@ -1,7 +1,15 @@
-resource "aws_ecr_repository" "ecr_repo_frontend" {
-  name = "${var.project_name}-frontend-repo"
+resource "aws_ecr_repository" "frontend" {
+  name                 = "frontend"
+  image_tag_mutability = "MUTABLE"
+  image_scanning_configuration {
+    scan_on_push = true
+  }
 }
 
-resource "aws_ecr_repository" "ecr_repo_backend" {
-  name = "${var.project_name}-backend-repo"
+resource "aws_ecr_repository" "backend" {
+  name                 = "backend"
+  image_tag_mutability = "MUTABLE"
+  image_scanning_configuration {
+    scan_on_push = true
+  }
 }

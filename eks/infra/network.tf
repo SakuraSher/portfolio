@@ -1,5 +1,5 @@
 module "network" {
-  source = "git::https://github.com/SakuraSher/networkmodule.git//infra/module/networking?ref=3b58724a0dc9336deced3ddcfabdb6bcf60a74b7"
+  source = "git::https://github.com/SakuraSher/networkmodule.git//infra/module/networking?ref=feb98a353bb3a7b193534dcf08b97d39c590b5dd"
   ##source = "SakuraSher/networkmodule.git//infra/module/networking"
   ##version ="1.01"
 
@@ -14,4 +14,5 @@ module "network" {
   need_single_nat_gateway = true
   enable_dns_hostname     = true
   enable_dns_support      = true
+
 }

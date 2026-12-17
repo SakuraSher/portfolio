@@ -43,13 +43,26 @@ resource "aws_security_group" "rds_security_group" {
   }
 }
 
+
+resource "aws_kms_key" "rds_kms_key" {
+  description             = "KMS key for RDS encryption"
+  #deletion_window_in_days = 7
+  enable_key_rotation     = true
+}
+
+resource "aws_kms_alias" "rds_kms_alias" {
+  name          = "alias/threetierdbrds"
+  target_key_id = aws_kms_key.rds_kms_key.arn
+}
+
 resource "aws_db_instance" "rds_instance" {
   identifier             = "threetierdb"
   allocated_storage      = 20
   max_allocated_storage  = 50
   storage_type           = "gp2"
+  storage_encrypted      = true
   engine                 = "postgres"
-  engine_version         = "17.5"
+  engine_version         = "16.15"
   instance_class         = "db.t3.medium"
   username               = "portgres"
   password               = random_password.rds_password.result
@@ -65,7 +78,7 @@ resource "aws_db_instance" "rds_instance" {
   db_name                    = "threetierdb"
   deletion_protection        = false
   auto_minor_version_upgrade = true
-  kms_key_id                 = aws_kms_key.rds_kms_key.id
+  kms_key_id                 = aws_kms_key.rds_kms_key.arn
   ca_cert_identifier         = "rds-ca-rsa2048-g1"
 
 }
@@ -84,16 +97,6 @@ resource "aws_secretsmanager_secret_version" "rds_secret_version" {
   secret_string = "postgres://${aws_db_instance.rds_instance.username}:${random_password.rds_password.result}@${aws_db_instance.rds_instance.address}:${aws_db_instance.rds_instance.port}/${aws_db_instance.rds_instance.db_name}"
 }
 
-resource "aws_kms_key" "rds_kms_key" {
-  description             = "KMS key for RDS encryption"
-  #deletion_window_in_days = 7
-  enable_key_rotation     = true
-}
-
-resource "aws_kms_alias" "rds_kms_alias" {
-  name          = "alias/threetierdbrds"
-  target_key_id = aws_kms_key.rds_kms_key.key_id
-}
 
 
 
