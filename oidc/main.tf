@@ -38,14 +38,10 @@ resource "aws_iam_role" "github_oidc_role"{
     })
 }
 
-resource "aws_iam_role_policy" "github_oidc_policy" {
-    name = "github-oidc-policy"
-    role = aws_iam_role.github_oidc_role.id
-    policy = "arn:aws:iam::aws:policy/AdministratorAccess"
-}
 
 
 resource "aws_iam_role_policy_attachment" "github_oidc" {
     role       = aws_iam_role.github_oidc_role.name
-    policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+    policy_arn =  "arn:aws:iam::aws:policy/AdministratorAccess"
+                
 }
