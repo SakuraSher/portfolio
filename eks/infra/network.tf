@@ -7,6 +7,7 @@ module "network" {
   default_tags = {
     Environment = var.environment
     Project     = var.project
+    Name = var.vpcname
   }
   env                     = var.environment
   cidr_block              = "10.0.0.0/16"
@@ -14,5 +15,5 @@ module "network" {
   need_single_nat_gateway = true
   enable_dns_hostname     = true
   enable_dns_support      = true
-
+  
 }
