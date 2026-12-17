@@ -1,7 +1,7 @@
 locals {
     github_repo=[
-        { user : "sakurasher", repo : "portfolio", branch : "main" },
-        { user : "sakurasher", repo : "portfolio", branch : "*" }
+        { user : "SakuraSher", repo : "portfolio", branch : "main" },
+        { user : "SakuraSher", repo : "portfolio", branch : "*" }
         
         ]
 
@@ -36,6 +36,9 @@ resource "aws_iam_role" "github_oidc_role"{
             }
         ]
     })
+    tags ={
+        Name = "GitHub-Actions-aws-aug26"
+    }
 }
 
 
@@ -44,4 +47,7 @@ resource "aws_iam_role_policy_attachment" "github_oidc" {
     role       = aws_iam_role.github_oidc_role.name
     policy_arn =  "arn:aws:iam::aws:policy/AdministratorAccess"
                 
+}
+output "github-arn"{
+    value = aws_iam_role.github_oidc_role.arn
 }
