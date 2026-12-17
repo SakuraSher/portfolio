@@ -10,7 +10,9 @@ on:
   #   paths:
   #     - '**'
   workflow_dispatch:
-
+env:
+  AWS_REGION: ap-south-1
+  REGISTRY: 167251111434.dkr.ecr.ap-south-1.amazonaws.com/backend
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,22 +21,27 @@ jobs:
         apps:
           - name: frontend
             path: 3tierapp/src/frontend/
-            ecr: 123456789012.dkr.ecr.us-east-1.amazonaws.com/frontend
+            ecr: 167251111434.dkr.ecr.ap-south-1.amazonaws.com/frontend
           - name: backend
             path: 3tierapp/src/backend/
-            ecr: 123456789012.dkr.ecr.us-east-1.amazonaws.com/backend
-
+            ecr: 167251111434.dkr.ecr.ap-south-1.amazonaws.com/backend
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Login ecr
-        uses: aws-actions/amazon-ecr-login@v2
-      - name: setup buildx
-        uses: docker/setup-buildx-action@v3
+      - name: AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
         with:
-          version: latest
-      - name: build
+            role-to-assume: arn:aws:iam::123456789012:role/GitHubActionsRole
+            aws-region: ${{env.AWS_REGION}}
+      - name: AWS ECR login
+        run : |
+          aws ecr get-login-password --region ${{env.AWS_REGION}} | docker loging --username AWS --password-stdin 167251111434.dkr.ecr.ap-south-1.amazonaws.com
+      - name: setup buildx
+        uses: docker/setup-buildx-action@v4
+        # with:
+        #   version: latest
+      - name: build ${{matrix.apps.name}}
         run: |
           cd ${{ matrix.apps.path }}
-          docker build -t ${{ matrix.apps.ecr }} .
-          docker push ${{ matrix.apps.ecr }}
+          docker buildx build -t ${{ env.REGISTRY }}/${{ matrix.apps.ecr }}:${{github.sha}} .
+          docker push  ${{ env.REGISTRY }}/${{ matrix.apps.ecr }}:${{github.sha}}
