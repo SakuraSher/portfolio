@@ -54,6 +54,7 @@ jobs:
         #   version: latest
       - name: build ${{matrix.apps.name}}
         run: |
-          cd ${{ matrix.apps.path }}
-          docker buildx build -t ${{ env.REGISTRY }}/${{ matrix.apps.ecr }}:${{github.sha}} .
-          docker push  ${{ env.REGISTRY }}/${{ matrix.apps.ecr }}:${{github.sha}}
+          docker buildx build \
+          -t ${{ env.REGISTRY }}/${{ matrix.apps.ecr }}:${{github.sha}} \
+          -- push \
+           ${{ matrix.apps.path }}
